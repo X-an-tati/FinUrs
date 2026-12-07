@@ -1,0 +1,49 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "FinUrs: Configure",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-S", ".",
+                "-B", "build",
+                "-G", "Ninja",
+                "-DCMAKE_PREFIX_PATH=C:/Qt/6.12.1/mingw_64"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "FinUrs: Build",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "build"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "FinUrs: Configure",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "FinUrs: Run",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/FinUrs.exe",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:\\Qt\\6.12.1\\mingw_64\\bin;${env:PATH}"
+                }
+            },
+            "dependsOn": "FinUrs: Build",
+            "problemMatcher": []
+        }
+    ]
+}

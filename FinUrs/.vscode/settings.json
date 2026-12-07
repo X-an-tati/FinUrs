@@ -1,0 +1,7 @@
+{
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "terminal.integrated.env.windows": {
+        "PATH": "C:\\Qt\\6.12.1\\mingw_64\\bin;${env:PATH}"
+    }
+}

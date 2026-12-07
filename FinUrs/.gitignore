@@ -1,0 +1,31 @@
+
+# Build
+build/
+release/
+cmake-build-*/
+
+# Database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Executable files
+*.exe
+*.dll
+*.obj
+*.o
+*.a
+
+# Backup files
+*.bak
+*.tmp
+
+# IDE
+.vs/
+.idea/
+*.user
+
+# Windows
+Thumbs.db
+Desktop.ini
