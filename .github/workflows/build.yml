@@ -1,0 +1,20 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev libqt6sql6-sqlite ninja-build
+      - name: Configure
+        run: cmake -S FinUrs -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Compile
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

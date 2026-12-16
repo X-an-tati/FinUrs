@@ -14,7 +14,7 @@ FinanceChart::FinanceChart(
     : QWidget(parent),
       chartType(type)
 {
-    setMinimumSize(320, 300);
+    setMinimumSize(320, 320);
 
     setSizePolicy(
         QSizePolicy::Expanding,
@@ -210,6 +210,7 @@ void FinanceChart::drawPie(QPainter& painter) {
 
     QString totalText =
         QLocale().toString(total / 100)
+        + "," + QString::number(total % 100).rightJustified(2, '0')
         + QStringLiteral(" ₸");
 
     painter.drawText(

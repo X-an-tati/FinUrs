@@ -9,9 +9,11 @@
 class Database {
 private:
     QSqlDatabase db;
+    QString connectionName;
 
 public:
-    Database();
+    explicit Database(const QString& filename = QString());
+    static QString defaultPath();
     ~Database();
 
     Database(const Database&) = delete;

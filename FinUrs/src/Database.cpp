@@ -5,17 +5,40 @@
 #include <QSqlError>
 #include <QVariant>
 #include <QDebug>
+#include <QDir>
+#include <QFileInfo>
+#include <QStandardPaths>
+#include <QUuid>
 
-Database::Database() {
-    db = QSqlDatabase::addDatabase("QSQLITE");
-    db.setDatabaseName("FinUrs.db");
+QString Database::defaultPath() {
+    const QString directory =
+        QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    if (directory.isEmpty()) {
+        return QString();
+    }
+    return QDir(directory).filePath("FinUrs.db");
+}
+
+Database::Database(const QString& filename)
+    : connectionName(QUuid::createUuid().toString(QUuid::WithoutBraces)) {
+    db = QSqlDatabase::addDatabase("QSQLITE", connectionName);
+    db.setDatabaseName(filename.isEmpty() ? defaultPath() : filename);
 }
 
 Database::~Database() {
     db.close();
+    db = QSqlDatabase();
+    QSqlDatabase::removeDatabase(connectionName);
 }
 
 bool Database::connect() {
+    const QString filename = db.databaseName();
+    if (filename.isEmpty() ||
+        (filename != ":memory:" &&
+         !QDir().mkpath(QFileInfo(filename).absolutePath()))) {
+        qWarning() << "Cannot create database directory:" << filename;
+        return false;
+    }
     if (!db.open()) {
         qDebug() << db.lastError().text();
         return false;

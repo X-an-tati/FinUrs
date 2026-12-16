@@ -1,0 +1,13 @@
+# Local build, databases and packages
+**/build/
+**/release/
+**/cmake-build-*/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.exe
+*.dll
+*.bak
+*.tmp
+FinUrs-v*-Windows.zip
