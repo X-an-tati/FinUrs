@@ -25,6 +25,8 @@
 #include <QSet>
 #include <QVariant>
 #include <QFrame>
+#include <QScrollArea>
+#include <QSizePolicy>
 
 #include <algorithm>
 
@@ -1408,6 +1410,66 @@ QWidget* MainWindow::createSettingsPage() {
     );
 
     layout->addWidget(author);
+
+    auto* coursework = new QWidget();
+    coursework->setObjectName("card");
+    auto* courseworkLayout = new QVBoxLayout(coursework);
+    courseworkLayout->setContentsMargins(25, 25, 25, 25);
+    courseworkLayout->setSpacing(12);
+    courseworkLayout->addWidget(pageTitle(QStringLiteral("О курсовом проекте")));
+
+    auto addSection = [courseworkLayout](const QString& title, const QString& body) {
+        auto* line = new QFrame();
+        line->setFrameShape(QFrame::HLine);
+        line->setFrameShadow(QFrame::Plain);
+        courseworkLayout->addWidget(line);
+
+        auto* heading = new QLabel(title);
+        heading->setStyleSheet("font-size: 16px; font-weight: bold;");
+        heading->setWordWrap(true);
+        courseworkLayout->addWidget(heading);
+
+        auto* text = new QLabel(body);
+        text->setTextFormat(Qt::PlainText);
+        text->setWordWrap(true);
+        text->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        text->setStyleSheet("font-size: 14px;");
+        text->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Minimum);
+        courseworkLayout->addWidget(text);
+        courseworkLayout->addSpacing(6);
+    };
+
+    addSection(QStringLiteral("Тема курсовой работы"),
+               QStringLiteral("Разработка приложения для расчёта личных финансов и учёта расходов с построением простых отчётов."));
+
+    addSection(QStringLiteral("Цель проекта"),
+               QStringLiteral("Создать настольное приложение для учёта доходов и расходов, анализа финансовых операций, планирования месячного бюджета и формирования отчётов."));
+
+    addSection(QStringLiteral("Задачи проекта"),
+               QStringLiteral("1. Проанализировать способы учёта личных финансов.\n2. Спроектировать интерфейс и структуру базы данных.\n3. Реализовать добавление, изменение, удаление и фильтрацию операций.\n4. Автоматизировать финансовые расчёты и визуализацию.\n5. Реализовать бюджет и экспорт отчётов в CSV.\n6. Проверить работу приложения и подготовить сборку."));
+
+    addSection(QStringLiteral("Актуальность"),
+               QStringLiteral("Ручной учёт денежных операций требует времени и может приводить к ошибкам. FinUrs объединяет записи, расчёты и анализ в одном приложении, позволяя контролировать расходы без обязательного подключения к интернету."));
+
+    addSection(QStringLiteral("Объект исследования"),
+               QStringLiteral("Процесс управления личными финансами пользователя."));
+
+    addSection(QStringLiteral("Предмет исследования"),
+               QStringLiteral("Методы и программные средства автоматизации хранения, обработки и анализа финансовых операций, планирования бюджета и формирования отчётов."));
+
+    addSection(QStringLiteral("Область применения"),
+               QStringLiteral("Учёт личного и домашнего бюджета, повседневных покупок, стипендии, заработка и других денежных операций."));
+
+    addSection(QStringLiteral("Практическая значимость"),
+               QStringLiteral("Сокращение времени на финансовые расчёты, систематизация операций, наглядное представление расходов и контроль месячного лимита."));
+
+    addSection(QStringLiteral("Технологии разработки"),
+               QStringLiteral("C++17, Qt 6 (Widgets, SQL), SQLite, QPainter, QSettings, CMake, Ninja и Git."));
+
+    addSection(QStringLiteral("Название FinUrs"),
+               QStringLiteral("Finance + Yours — «Твои финансы». Your Finance, Your Control."));
+
+    layout->addWidget(coursework);
     layout->addStretch();
 
     connect(
@@ -1423,7 +1485,12 @@ QWidget* MainWindow::createSettingsPage() {
         }
     );
 
-    return page;
+    auto* scroll = new QScrollArea();
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scroll->setWidget(page);
+    return scroll;
 }
 
 

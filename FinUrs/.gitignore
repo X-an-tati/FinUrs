@@ -29,3 +29,6 @@ cmake-build-*/
 # Windows
 Thumbs.db
 Desktop.ini
+
+# Packages
+FinUrs-v*-Windows.zip
